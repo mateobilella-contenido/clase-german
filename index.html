@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Curso completo con IA</title>
+<meta name="claude:search" content="Presentación interactiva e ilustrada para que Germán Narváez dicte su clase gratuita de cómo crear y vender productos digitales con IA. Cada diapositiva tiene una ilustración gráfica que muestra lo que se cuenta: ejemplos de ebooks, la metáfora de cavar oro contra vender las palas, personas con su problema y su ebook, la página de la tienda, un Reel y una tienda. Fondo con auroras y glow, notas de orador y formato tipo Loom con círculo para la cámara.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --tinta:#0A0D13;--tinta2:#121823;--card:#141b26;--card2:#1d2634;--papel:#F3F1E9;
+  --sage:#A9D18E;--lime:#C9F58C;--sage-dim:#6f9a52;--coral:#FF5B4C;--gold:#FFC24B;--sky:#58b6ff;
+  --muted:#8b95a6;--line:rgba(243,241,233,.16);
+  --display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0}
+body{background:var(--tinta);color:var(--papel);font-family:var(--body);overflow:hidden;color-scheme:dark}
+#aura{position:fixed;inset:-20%;z-index:0;filter:blur(72px) saturate(130%);opacity:.85}
+.blob{position:absolute;border-radius:50%;mix-blend-mode:screen;will-change:transform}
+.b1{width:48vw;height:48vw;background:radial-gradient(circle,#A9D18E,transparent 65%);left:-6vw;top:-6vw;animation:f1 18s ease-in-out infinite}
+.b2{width:42vw;height:42vw;background:radial-gradient(circle,#2f8f6b,transparent 65%);right:-8vw;top:8vw;animation:f2 22s ease-in-out infinite}
+.b3{width:38vw;height:38vw;background:radial-gradient(circle,#C9F58C,transparent 62%);left:30vw;bottom:-12vw;animation:f3 26s ease-in-out infinite}
+.b4{width:30vw;height:30vw;background:radial-gradient(circle,#FF5B4C,transparent 60%);right:20vw;bottom:-6vw;opacity:.45;animation:f2 20s ease-in-out infinite reverse}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vw) scale(1.15)}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-7vw,5vw) scale(.9)}}
+@keyframes f3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vw,-7vw) scale(1.2)}}
+#grain{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 120% at 50% 15%,transparent 42%,rgba(5,7,11,.88) 100%)}
+
+.stage{position:fixed;inset:0;z-index:3;display:flex;align-items:center;padding:clamp(14px,2.8vw,44px);pointer-events:none}
+.slidewrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,3vw,44px);align-items:center;width:100%;max-width:1600px;margin:0 auto;
+  opacity:0;transform:translateY(20px) scale(.985);filter:blur(7px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),filter .55s ease}
+.slidewrap.in{opacity:1;transform:none;filter:none}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;letter-spacing:.13em;text-transform:uppercase;font-size:clamp(10px,1.2vw,13px);color:#0b1308;background:linear-gradient(90deg,var(--lime),var(--sage));padding:7px 14px;border-radius:999px;margin:0 0 18px;box-shadow:0 6px 26px rgba(169,209,142,.4)}
+.kicker.enemy{background:linear-gradient(90deg,#ff8a7e,var(--coral));color:#2a0b07;box-shadow:0 6px 26px rgba(255,91,76,.4)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#0b1308;animation:blink 1.4s infinite}
+.kicker.enemy::before{background:#2a0b07}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.025em;margin:0;font-size:clamp(34px,5.4vw,76px);max-width:15ch;text-wrap:balance;
+  background:linear-gradient(100deg,#fff 10%,var(--lime) 55%,var(--sage) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 26px rgba(169,209,142,.22))}
+h1.enemy{background:linear-gradient(100deg,#fff 10%,#ffb3aa 55%,var(--coral) 95%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 26px rgba(255,91,76,.28))}
+.lead{font-size:clamp(16px,1.7vw,23px);line-height:1.5;max-width:42ch;margin:20px 0 0;color:#e6e3d9}
+ul.points{list-style:none;padding:0;margin:24px 0 0;max-width:48ch;display:flex;flex-direction:column;gap:11px}
+ul.points li{position:relative;padding:13px 17px 13px 44px;font-size:clamp(15px,1.55vw,20px);line-height:1.36;color:#eceadf;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:11px;backdrop-filter:blur(6px);opacity:0;transform:translateX(-14px)}
+ul.points li.show{animation:pop .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+ul.points li::before{content:"";position:absolute;left:14px;top:50%;margin-top:-6px;width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,var(--lime),var(--sage));box-shadow:0 0 12px var(--sage);transform:rotate(45deg)}
+.cta{margin-top:24px;display:inline-flex;align-items:center;gap:13px;background:linear-gradient(90deg,var(--lime),var(--sage));color:#0a1206;font-family:var(--display);font-weight:700;font-size:clamp(14px,1.5vw,19px);padding:16px 22px;border-radius:15px;max-width:46ch;line-height:1.3;box-shadow:0 12px 50px rgba(169,209,142,.45);animation:ctapulse 2.2s ease-in-out infinite}
+@keyframes ctapulse{0%,100%{box-shadow:0 12px 44px rgba(169,209,142,.3);transform:translateY(0)}50%{box-shadow:0 18px 66px rgba(201,245,140,.62);transform:translateY(-3px)}}
+.cta svg{flex:0 0 auto}
+
+/* ilustraciones */
+.art{display:flex;justify-content:center;align-items:center;min-width:0}
+.art svg{width:100%;height:auto;max-height:90vh;overflow:visible}
+svg text{font-family:var(--display);fill:var(--papel)}
+.flo{animation:flo 4s ease-in-out infinite}@keyframes flo{50%{transform:translateY(-9px)}}
+.flo2{animation:flo 4.6s ease-in-out infinite;animation-delay:-1.5s}
+.flo3{animation:flo 5.2s ease-in-out infinite;animation-delay:-3s}
+.pls{animation:pls 2s ease-in-out infinite}@keyframes pls{50%{transform:scale(1.07)}}
+.spin{animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise 3.2s ease-in-out infinite}@keyframes rise{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.gl{filter:drop-shadow(0 0 7px rgba(169,209,142,.55))}
+.glg{filter:drop-shadow(0 0 7px rgba(255,194,75,.6))}
+.svgrow *{transform-box:fill-box;transform-origin:center}
+
+.bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--lime),var(--sage));z-index:6;transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px var(--sage)}
+.hud{position:fixed;z-index:7;display:flex;gap:9px;align-items:center}.hud.br{right:22px;bottom:22px}
+.btn{pointer-events:auto;cursor:pointer;background:rgba(18,24,35,.7);border:1px solid var(--line);color:var(--papel);width:46px;height:46px;border-radius:12px;display:grid;place-items:center;backdrop-filter:blur(10px);transition:background .2s,border-color .2s,transform .15s}
+.btn:hover{background:rgba(169,209,142,.2);border-color:var(--sage);transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--sage);outline-offset:2px}.btn svg{width:20px;height:20px}
+.dots{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:7;display:flex;gap:9px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(243,241,233,.22);cursor:pointer;border:0;padding:0;transition:transform .25s,background .25s,box-shadow .25s}
+.dot.on{background:var(--lime);transform:scale(1.4);box-shadow:0 0 14px var(--sage)}
+.counter{position:fixed;right:24px;top:22px;z-index:7;font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted)}.counter b{color:var(--lime);font-size:20px}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(8,11,16,.97);border-top:1px solid var(--line);padding:22px clamp(24px,6vw,90px) 26px;max-height:46vh;overflow:auto;transform:translateY(102%);transition:transform .35s ease;backdrop-filter:blur(12px)}
+#notes.open{transform:none}
+#notes h3{font-family:var(--display);margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+#notes p{margin:0 0 12px;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:#d9d6cc;max-width:82ch}
+#notes p.ctaNote{color:var(--lime);font-weight:600}
+.help{position:fixed;left:22px;top:20px;z-index:7;font-size:12px;color:var(--muted);line-height:1.7;pointer-events:none}.help b{color:var(--papel);font-family:var(--display)}
+@media (max-width:900px){.slidewrap{grid-template-columns:1fr;gap:16px}.art svg{max-height:40vh}.help{display:none}.counter{top:14px;right:14px}}
+</style>
+</head>
+<body>
+<div id="aura"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div id="grain"></div>
+<div class="bar" id="bar"></div>
+<div class="counter"><b id="cnum">1</b> / <span id="ctot">10</span></div>
+<div class="help"><b>←/→</b> cambiar · <b>N</b> notas · <b>F</b> pantalla completa</div>
+
+<div class="stage"><div class="slidewrap" id="slide"></div></div>
+<div class="dots" id="dots"></div>
+
+<div class="hud br">
+  <button class="btn" id="notesBtn" title="Notas (N)" aria-label="Notas de orador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10"/></svg></button>
+  <button class="btn" id="fsBtn" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="btn" id="prev" title="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="btn" id="next" title="Siguiente (→)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div id="notes"><h3>Notas de orador</h3><div id="notesBody"></div></div>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+const CTA='Acordate: en la descripción tenés el link para agendar una llamada gratuita conmigo o con mi equipo.';
+
+/* ===== ILUSTRACIONES SVG por escena ===== */
+const ART={
+intro:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Portada: ebooks gratis">
+ <g class="flo3"><g transform="translate(150,120) rotate(-12)"><rect x="0" y="0" width="150" height="200" rx="12" fill="#1d2634" stroke="#2c3850"/><rect x="0" y="0" width="150" height="54" rx="12" fill="#6f9a52"/><rect x="18" y="80" width="80" height="9" rx="4" fill="#5a6678"/><rect x="18" y="98" width="110" height="9" rx="4" fill="#3c465a"/><rect x="18" y="116" width="60" height="9" rx="4" fill="#3c465a"/></g></g>
+ <g class="flo2"><g transform="translate(205,90) rotate(-2)"><rect x="0" y="0" width="160" height="214" rx="13" fill="#232d3e" stroke="#36435c"/><rect x="0" y="0" width="160" height="58" rx="13" fill="#A9D18E"/><rect x="20" y="84" width="92" height="10" rx="5" fill="#6a7689"/><rect x="20" y="104" width="120" height="10" rx="5" fill="#434e63"/><rect x="20" y="124" width="70" height="10" rx="5" fill="#434e63"/></g></g>
+ <g class="flo"><g transform="translate(275,70) rotate(9)" class="gl"><rect x="0" y="0" width="166" height="222" rx="14" fill="#263247" stroke="#C9F58C"/><rect x="0" y="0" width="166" height="60" rx="14" fill="#C9F58C"/><text x="18" y="38" font-size="18" font-weight="700" fill="#0b1308">EBOOK</text><rect x="20" y="88" width="96" height="11" rx="5" fill="#7b8699"/><rect x="20" y="110" width="126" height="11" rx="5" fill="#49556b"/><rect x="20" y="132" width="74" height="11" rx="5" fill="#49556b"/></g></g>
+ <g class="pls"><circle cx="470" cy="96" r="52" fill="#FF5B4C"/><text x="470" y="90" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">100%</text><text x="470" y="114" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">GRATIS</text></g>
+</svg>`,
+
+cards:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="Ejemplos de productos digitales">
+ <text x="280" y="28" font-size="19" font-weight="700" fill="#cfe6bd" text-anchor="middle">Ejemplos de productos digitales</text>
+ ${[
+   ['Finanzas','para autónomos','$27','#A9D18E','40 págs','coin',38,'-5'],
+   ['Glúteos','en casa','$19','#FF8ab0','20 min/día','dumb',201,'3'],
+   ['Tu negocio','con IA','$35','#58b6ff','paso a paso','bot',364,'-3']
+ ].map((c,i)=>`
+ <g class="flo${i===1?'':i===0?'2':'3'}"><g transform="translate(${c[6]},72) rotate(${c[7]})">
+   <rect x="0" y="0" width="158" height="262" rx="16" fill="#1d2634" stroke="${c[3]}" stroke-width="2"/>
+   <rect x="0" y="0" width="158" height="106" rx="16" fill="${c[3]}"/>
+   <g transform="translate(79,53)" fill="#0b1308">
+     ${c[5]==='coin'?`<circle r="30" fill="#0b1308" opacity=".12"/><circle r="27" fill="none" stroke="#0b1308" stroke-width="4"/><text y="12" font-size="34" font-weight="700" text-anchor="middle">$</text>`:''}
+     ${c[5]==='dumb'?`<rect x="-32" y="-8" width="64" height="16" rx="5"/><rect x="-42" y="-18" width="13" height="36" rx="4"/><rect x="29" y="-18" width="13" height="36" rx="4"/>`:''}
+     ${c[5]==='bot'?`<rect x="-26" y="-20" width="52" height="42" rx="11"/><circle cx="-10" cy="2" r="6" fill="${c[3]}"/><circle cx="10" cy="2" r="6" fill="${c[3]}"/><rect x="-3" y="-33" width="6" height="13"/><circle cy="-35" r="4"/>`:''}
+   </g>
+   <text x="16" y="146" font-size="24" font-weight="700" fill="#F3F1E9">${c[0]}</text>
+   <text x="16" y="172" font-size="18" font-weight="600" fill="#cbd3de">${c[1]}</text>
+   <text x="16" y="202" font-size="14" fill="#8b95a6">EBOOK · ${c[4]}</text>
+   <rect x="16" y="216" width="96" height="38" rx="19" fill="#C9F58C"/>
+   <text x="64" y="242" font-size="21" font-weight="700" fill="#0b1308" text-anchor="middle">${c[2]}</text>
+ </g></g>`).join('')}
+ <text x="280" y="456" font-size="16" fill="#8b95a6" text-anchor="middle">curso · guía · mentoría · plantilla · comunidad</text>
+</svg>`,
+
+palas:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="Cavar oro contra vender las palas">
+ <rect x="6" y="30" width="264" height="410" rx="18" fill="rgba(255,91,76,.08)" stroke="rgba(255,91,76,.4)"/>
+ <rect x="290" y="30" width="264" height="410" rx="18" fill="rgba(169,209,142,.1)" stroke="rgba(169,209,142,.45)"/>
+ <text x="138" y="62" font-size="19" font-weight="700" fill="#FF8a7e" text-anchor="middle">CAVAR POR ORO</text>
+ <text x="422" y="62" font-size="19" font-weight="700" fill="#C9F58C" text-anchor="middle">VENDER LAS PALAS</text>
+
+ <!-- IZQUIERDA: montaña + minero agotado -->
+ <path d="M26 372 L120 150 L250 372 Z" fill="#3a2f26"/>
+ <path d="M120 150 L164 240 L92 252 Z" fill="#4a3c30"/>
+ <ellipse cx="138" cy="384" rx="116" ry="16" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(128,258)"><g class="flo2">
+   <circle cx="0" cy="0" r="25" fill="#e8b98f"/>
+   <path d="M-25 -5 a25 15 0 0 1 50 0Z" fill="#5a3b22"/>
+   <rect x="-21" y="23" width="42" height="64" rx="14" fill="#c0563f"/>
+   <circle cx="-33" cy="-16" r="4.5" fill="#7fd0ff"/><circle cx="-40" cy="-3" r="3.5" fill="#7fd0ff"/>
+ </g></g>
+ <g transform="translate(158,250) rotate(-28)"><rect x="-4" y="0" width="8" height="58" rx="2" fill="#8a5a33"/><path d="M-24 2 q24 -16 48 0" stroke="#aeb7c6" stroke-width="10" fill="none"/></g>
+ <g transform="translate(138,340)" class="pls"><rect x="-38" y="-26" width="76" height="50" rx="13" fill="#2a2f3a"/><text y="9" font-size="28" font-weight="700" fill="#FF8a7e" text-anchor="middle">$0</text></g>
+ <text x="138" y="420" font-size="14" fill="#d79a92" text-anchor="middle">difícil y lleno de gente</text>
+
+ <!-- DERECHA: puesto de palas + vendedor + cliente -->
+ <ellipse cx="422" cy="384" rx="116" ry="16" fill="rgba(0,0,0,.3)"/>
+ <rect x="360" y="310" width="132" height="20" rx="5" fill="#7a5433"/>
+ <rect x="368" y="330" width="13" height="52" fill="#5e4026"/><rect x="471" y="330" width="13" height="52" fill="#5e4026"/>
+ <g transform="translate(396,250)"><rect x="0" y="0" width="8" height="60" rx="3" fill="#caa05a"/><ellipse cx="4" cy="66" rx="12" ry="16" fill="#aeb7c6"/>
+   <rect x="22" y="4" width="8" height="56" rx="3" fill="#caa05a"/><ellipse cx="26" cy="64" rx="11" ry="15" fill="#c2c9d4"/></g>
+ <g transform="translate(458,246)"><g class="flo">
+   <circle cx="0" cy="0" r="25" fill="#e8b98f"/><path d="M-25 -7 a25 14 0 0 1 50 0Z" fill="#3c4a2b"/>
+   <rect x="-21" y="23" width="42" height="62" rx="14" fill="#6f9a52"/>
+ </g></g>
+ <g transform="translate(372,276)"><circle cx="0" cy="0" r="19" fill="#d9a06a"/><path d="M-19 -5 a19 11 0 0 1 38 0Z" fill="#2a2f3a"/><rect x="-16" y="17" width="32" height="46" rx="11" fill="#4a6fa5"/></g>
+ ${[0,1,2,3].map(i=>`<g class="rise" style="animation-delay:${-i*0.6}s"><g transform="translate(${404+i*20},306)"><circle r="14" fill="#FFC24B" class="glg"/><text y="5" font-size="14" font-weight="700" fill="#7a4d08" text-anchor="middle">$</text></g></g>`).join('')}
+ <g transform="translate(422,116)" class="pls"><rect x="-44" y="-28" width="88" height="54" rx="15" fill="#1d2b18"/><text y="11" font-size="28" font-weight="700" fill="#C9F58C" text-anchor="middle">$$$</text></g>
+ <text x="422" y="420" font-size="14" fill="#9cc37f" text-anchor="middle">ese es el negocio real</text>
+
+ <text x="280" y="250" font-size="36" font-weight="700" fill="#F3F1E9" text-anchor="middle">VS</text>
+</svg>`,
+
+pillars:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Tres razones">
+ ${[['100% DIGITAL','Sin stock ni envíos',40,'#A9D18E'],['MÁRGENES','Casi todo ganancia',205,'#C9F58C'],['VOS SOLO','Sin equipo ni jefe',370,'#58b6ff']].map((c,i)=>`
+ <g class="flo${i===1?'':i===0?'2':'3'}"><g transform="translate(${c[2]},70)">
+  <rect x="0" y="0" width="150" height="300" rx="18" fill="#141b26" stroke="#2c3850"/>
+  <circle cx="75" cy="78" r="46" fill="rgba(169,209,142,.12)" stroke="${c[3]}"/>
+  ${i===0?`<path d="M52 86 q-18 0 -18 -16 q0 -14 14 -15 q3 -16 21 -16 q16 0 20 15 q16 0 16 15 q0 17 -18 17 Z" fill="none" stroke="${c[3]}" stroke-width="3"/><path d="M60 72 c8 8 8 8 0 16 M90 72 c-8 8 -8 8 0 16" stroke="${c[3]}" stroke-width="3" fill="none"/>`:''}
+  ${i===1?`<rect x="52" y="86" width="46" height="10" rx="3" fill="${c[3]}"/><rect x="56" y="74" width="38" height="10" rx="3" fill="${c[3]}"/><rect x="60" y="62" width="30" height="10" rx="3" fill="${c[3]}"/><text x="75" y="52" font-size="16" font-weight="700" fill="${c[3]}" text-anchor="middle">$</text>`:''}
+  ${i===2?`<circle cx="75" cy="66" r="13" fill="none" stroke="${c[3]}" stroke-width="3"/><path d="M58 96 q17 -22 34 0" fill="none" stroke="${c[3]}" stroke-width="3"/><rect x="60" y="92" width="30" height="4" rx="2" fill="${c[3]}"/>`:''}
+  <text x="75" y="186" font-size="17" font-weight="700" fill="#F3F1E9" text-anchor="middle">${c[0]}</text>
+  <rect x="26" y="206" width="98" height="2" fill="#2c3850"/>
+  <text x="75" y="238" font-size="13" fill="#aeb7c6" text-anchor="middle">${c[1]}</text>
+  <text x="75" y="300" font-size="40" font-weight="700" fill="rgba(169,209,142,.18)" text-anchor="middle">${i+1}</text>
+ </g></g>`).join('')}
+</svg>`,
+
+ebook:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Una persona, un problema, un ebook">
+ ${[['Quiere agrandar glúteos','pero no sabe entrenar sola','Glúteos en casa','#FF8ab0',30],['Cobra por semana','y no le alcanza','Ordená tus gastos','#A9D18E',160],['Sabe de su oficio','pero no lo sabe vender','Tu primer ebook con IA','#58b6ff',290]].map((c,i)=>`
+ <g transform="translate(0,${c[4]})" class="flo${i===1?'2':i===2?'3':''}">
+  <rect x="6" y="0" width="548" height="110" rx="16" fill="#141b26" stroke="#2c3850"/>
+  <circle cx="60" cy="55" r="26" fill="${c[3]}"/><circle cx="60" cy="47" r="10" fill="#1a2230"/><path d="M44 72 q16 -17 32 0" fill="#1a2230"/>
+  <text x="104" y="46" font-size="17" font-weight="600" fill="#F3F1E9">${c[0]}</text>
+  <text x="104" y="70" font-size="15" fill="#9aa4b4">${c[1]}</text>
+  <path d="M300 55 h44" stroke="#C9F58C" stroke-width="3"/><path d="M340 48 l10 7 l-10 7Z" fill="#C9F58C"/>
+  <g transform="translate(360,12)"><rect x="0" y="0" width="62" height="86" rx="8" fill="#1d2634" stroke="#C9F58C"/><rect x="0" y="0" width="62" height="26" rx="8" fill="${c[3]}"/><rect x="10" y="40" width="42" height="6" rx="3" fill="#59647a"/><rect x="10" y="52" width="34" height="6" rx="3" fill="#3c465a"/></g>
+  <text x="438" y="46" font-size="14" font-weight="700" fill="#C9F58C">EBOOK:</text>
+  <text x="438" y="68" font-size="15" font-weight="600" fill="#e6e3d9">${c[2]}</text>
+  <g transform="translate(524,55)" class="pls"><circle r="15" fill="#6f9a52"/><path d="M-6 0 l4 5 l9 -11" stroke="#0b1308" stroke-width="3" fill="none"/></g>
+ </g>`).join('')}
+</svg>`,
+
+build:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Crear el ebook con IA paso a paso">
+ <g transform="translate(26,60)"><rect x="0" y="0" width="236" height="320" rx="16" fill="#141b26" stroke="#2c3850"/>
+  <rect x="0" y="0" width="236" height="40" rx="16" fill="#1d2634"/><circle cx="22" cy="20" r="5" fill="#FF5B4C"/><circle cx="40" cy="20" r="5" fill="#FFC24B"/><circle cx="58" cy="20" r="5" fill="#A9D18E"/><text x="130" y="25" font-size="12" fill="#8b95a6" text-anchor="middle">IA</text>
+  <rect x="18" y="60" width="150" height="30" rx="10" fill="#243040"/><rect x="30" y="72" width="100" height="7" rx="3" fill="#6a7689"/>
+  <rect x="66" y="100" width="152" height="46" rx="10" fill="#2a3a24"/><rect x="80" y="114" width="120" height="7" rx="3" fill="#9cc37f"/><rect x="80" y="128" width="90" height="7" rx="3" fill="#6f9a52"/>
+  <rect x="18" y="156" width="130" height="30" rx="10" fill="#243040"/><rect x="30" y="168" width="80" height="7" rx="3" fill="#6a7689"/>
+  <rect x="66" y="196" width="152" height="58" rx="10" fill="#2a3a24"/><rect x="80" y="210" width="120" height="7" rx="3" fill="#9cc37f"/><rect x="80" y="224" width="110" height="7" rx="3" fill="#6f9a52"/><rect x="80" y="238" width="70" height="7" rx="3" fill="#6f9a52"/>
+  <rect x="18" y="272" width="200" height="30" rx="10" fill="#243040"/><rect x="30" y="284" width="150" height="7" rx="3" fill="#6a7689"/><circle cx="206" cy="287" r="9" fill="#C9F58C"/>
+ </g>
+ <path d="M272 220 h30" stroke="#C9F58C" stroke-width="3"/><path d="M298 213 l10 7 l-10 7Z" fill="#C9F58C"/>
+ <g transform="translate(320,90)" class="flo gl"><rect x="0" y="0" width="180" height="250" rx="14" fill="#263247" stroke="#C9F58C"/><rect x="0" y="0" width="180" height="70" rx="14" fill="#C9F58C"/><text x="20" y="44" font-size="20" font-weight="700" fill="#0b1308">EBOOK</text><rect x="22" y="100" width="110" height="10" rx="5" fill="#7b8699"/><rect x="22" y="122" width="140" height="10" rx="5" fill="#49556b"/><rect x="22" y="144" width="90" height="10" rx="5" fill="#49556b"/><rect x="22" y="176" width="140" height="10" rx="5" fill="#49556b"/><rect x="22" y="198" width="70" height="10" rx="5" fill="#49556b"/></g>
+ <g font-size="12" font-weight="700" fill="#0b1308">
+  ${['1 idea','2 índice','3 contenido','4 portada'].map((s,i)=>`<g transform="translate(${26+i*126},400)"><rect x="0" y="0" width="112" height="28" rx="14" fill="#A9D18E"/><text x="56" y="19" text-anchor="middle">${s}</text></g>`).join('')}
+ </g>
+</svg>`,
+
+sell:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Página de la tienda donde se paga">
+ <g class="flo"><rect x="30" y="40" width="500" height="360" rx="16" fill="#141b26" stroke="#2c3850"/>
+ <rect x="30" y="40" width="500" height="44" rx="16" fill="#1d2634"/><circle cx="54" cy="62" r="5" fill="#FF5B4C"/><circle cx="72" cy="62" r="5" fill="#FFC24B"/><circle cx="90" cy="62" r="5" fill="#A9D18E"/>
+ <rect x="150" y="51" width="330" height="22" rx="11" fill="#243040"/><text x="170" y="67" font-size="12" fill="#8b95a6">🔒 tutienda.com/glúteos-en-casa</text>
+ <g transform="translate(64,108)"><rect x="0" y="0" width="170" height="236" rx="12" fill="#1d2634" stroke="#36435c"/><rect x="0" y="0" width="170" height="90" rx="12" fill="#FF8ab0"/><rect x="18" y="112" width="120" height="10" rx="5" fill="#59647a"/><rect x="18" y="132" width="100" height="10" rx="5" fill="#3c465a"/><rect x="18" y="152" width="130" height="10" rx="5" fill="#3c465a"/></g>
+ <g transform="translate(264,120)"><text x="0" y="16" font-size="20" font-weight="700" fill="#F3F1E9">Glúteos en casa</text><text x="0" y="44" font-size="13" fill="#9aa4b4">Rutina de 20 min, sin equipo</text>
+  <text x="0" y="92" font-size="34" font-weight="700" fill="#C9F58C">$19</text><text x="86" y="92" font-size="15" fill="#8b95a6">USD</text>
+  <g class="pls"><rect x="0" y="120" width="210" height="50" rx="14" fill="#C9F58C"/><text x="105" y="152" font-size="18" font-weight="700" fill="#0b1308" text-anchor="middle">Pagar ahora</text></g>
+  <text x="0" y="196" font-size="12" fill="#8b95a6">✓ Acceso inmediato   ✓ Pago seguro</text>
+ </g></g>
+</svg>`,
+
+reels:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Reels mostrando el ebook">
+ <g transform="translate(70,40) rotate(-6)" class="flo2"><rect x="0" y="0" width="150" height="300" rx="22" fill="#0b1016" stroke="#2c3850"/><rect x="10" y="12" width="130" height="276" rx="14" fill="#1a2433"/><rect x="24" y="40" width="102" height="12" rx="6" fill="#49556b"/></g>
+ <g transform="translate(205,30)" class="flo gl"><rect x="0" y="0" width="166" height="330" rx="24" fill="#0b1016" stroke="#C9F58C"/><rect x="12" y="14" width="142" height="302" rx="16" fill="#20304a"/>
+   <rect x="22" y="32" width="122" height="20" rx="6" fill="#C9F58C"/><text x="30" y="47" font-size="13" font-weight="700" fill="#0b1308">ASÍ ARMÉ UN EBOOK</text>
+   <text x="30" y="74" font-size="14" font-weight="700" fill="#fff">en una sola tarde 🔥</text>
+   <g transform="translate(46,120)"><rect x="0" y="0" width="74" height="100" rx="8" fill="#1d2634" stroke="#C9F58C"/><rect x="0" y="0" width="74" height="30" rx="8" fill="#FF8ab0"/><rect x="12" y="44" width="50" height="6" rx="3" fill="#59647a"/><rect x="12" y="56" width="40" height="6" rx="3" fill="#3c465a"/></g>
+   <rect x="22" y="250" width="122" height="28" rx="14" fill="rgba(255,255,255,.14)"/><text x="83" y="269" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">comentá "EBOOK"</text>
+   <g fill="#fff" opacity=".85"><path d="M138 150 c-6 -8 -18 -2 -14 8 c2 6 14 12 14 12 s12 -6 14 -12 c4 -10 -8 -16 -14 -8Z"/><circle cx="138" cy="196" r="7" fill="none" stroke="#fff" stroke-width="2.4"/></g>
+ </g>
+ <g transform="translate(400,55) rotate(7)" class="flo3"><rect x="0" y="0" width="150" height="300" rx="22" fill="#0b1016" stroke="#2c3850"/><rect x="10" y="12" width="130" height="276" rx="14" fill="#1a2433"/><rect x="24" y="200" width="102" height="12" rx="6" fill="#6f9a52"/></g>
+</svg>`,
+
+flow:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Del Reel corto al video largo y al DM">
+ ${[['REEL CORTO','descubre','#58b6ff',60],['VIDEO LARGO','genera confianza','#C9F58C',215],['DM','cierra la venta','#A9D18E',370]].map((c,i)=>`
+ <g transform="translate(${c[3]},150)" class="flo${i===1?'':i===0?'2':'3'}">
+  <rect x="0" y="0" width="130" height="150" rx="16" fill="#141b26" stroke="${c[2]}"/>
+  ${i===0?`<g transform="translate(65,58)"><rect x="-34" y="-30" width="68" height="60" rx="10" fill="#1d2634"/><path d="M-8 -12 l22 12 l-22 12Z" fill="#58b6ff"/></g>`:''}
+  ${i===1?`<g transform="translate(65,58)"><rect x="-44" y="-30" width="88" height="60" rx="10" fill="#1d2634"/><path d="M-10 -12 l24 12 l-24 12Z" fill="#C9F58C"/></g>`:''}
+  ${i===2?`<g transform="translate(65,58)"><path d="M-36 -28 h72 a8 8 0 0 1 8 8 v34 a8 8 0 0 1 -8 8 h-40 l-16 14 v-14 h-16 a8 8 0 0 1 -8 -8 v-34 a8 8 0 0 1 8 -8Z" fill="#1d2634"/><circle cx="-14" cy="-4" r="4" fill="#A9D18E"/><circle cx="2" cy="-4" r="4" fill="#A9D18E"/><circle cx="18" cy="-4" r="4" fill="#A9D18E"/></g>`:''}
+  <text x="65" y="112" font-size="14" font-weight="700" fill="#F3F1E9" text-anchor="middle">${c[0]}</text>
+  <text x="65" y="134" font-size="11" fill="#9aa4b4" text-anchor="middle">${c[1]}</text>
+ </g>`).join('')}
+ <path d="M196 225 h26" stroke="#C9F58C" stroke-width="3"/><path d="M218 218 l10 7 l-10 7Z" fill="#C9F58C"/>
+ <path d="M351 225 h26" stroke="#A9D18E" stroke-width="3"/><path d="M373 218 l10 7 l-10 7Z" fill="#A9D18E"/>
+ <text x="280" y="360" font-size="14" fill="#8b95a6" text-anchor="middle">+ palabra clave en cada contenido</text>
+</svg>`,
+
+close:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Tu negocio: una tienda abierta">
+ <ellipse cx="280" cy="392" rx="210" ry="22" fill="rgba(0,0,0,.28)"/>
+ <g class="flo"><rect x="120" y="150" width="320" height="230" rx="10" fill="#141b26" stroke="#2c3850"/>
+ <rect x="104" y="118" width="352" height="46" rx="8" fill="#1d2634"/>
+ ${[0,1,2,3,4,5,6].map(i=>`<rect x="${112+i*49}" y="118" width="24" height="46" fill="${i%2?'#A9D18E':'#6f9a52'}"/>`).join('')}
+ <rect x="150" y="196" width="120" height="150" rx="8" fill="#0e1420"/>
+ ${[0,1,2,3].map(i=>`<rect x="${160+i*26}" y="210" width="18" height="60" rx="3" fill="${['#FF8ab0','#58b6ff','#C9F58C','#FFC24B'][i]}"/>`).join('')}
+ ${[0,1,2,3].map(i=>`<rect x="${160+i*26}" y="282" width="18" height="52" rx="3" fill="${['#58b6ff','#C9F58C','#FFC24B','#FF8ab0'][i]}"/>`).join('')}
+ <rect x="300" y="300" width="120" height="80" rx="6" fill="#1d2634"/><path d="M300 300 h120 v8 a60 40 0 0 1 -120 0Z" fill="#0e1420"/>
+ <rect x="330" y="196" width="90" height="70" rx="8" fill="#243040"/><text x="375" y="238" font-size="26" font-weight="700" fill="#C9F58C" text-anchor="middle">IA</text>
+ <g class="pls"><rect x="232" y="92" width="96" height="34" rx="17" fill="#C9F58C"/><text x="280" y="115" font-size="15" font-weight="700" fill="#0b1308" text-anchor="middle">ABIERTO</text></g>
+ </g>
+ ${[0,1,2].map(i=>`<g class="rise" style="animation-delay:${-i*0.9}s"><g transform="translate(${250+i*40},200)"><circle r="14" fill="#FFC24B" class="glg"/><text y="5" font-size="14" font-weight="700" fill="#7a4d08" text-anchor="middle">$</text></g></g>`).join('')}
+</svg>`
+};
+
+const SLIDES=[
+ {scene:'intro',kicker:'Clase gratis · paso a paso',title:'El curso completo, gratis',lead:'Si lo mirás entero, vas a saber más de productos digitales que el 90% de la gente que los vende.',
+  notes:['Este es el curso completo, gratis. Si lo mirás entero, vas a saber más de productos digitales que el 90% de la gente que los vende. Arrancamos.','Te voy a mostrar, de principio a fin, cómo crear y vender tu primer producto digital con IA: qué vender, cómo armarlo con IA en pantalla —me vas a ver hacerlo—, dónde ponerlo y cómo conseguir que las personas correctas lo encuentren gratis, sin anuncios y sin seguidores. Y si no querés mostrar la cara, no hace falta.','Una sola cosa te pido: no trates de hacer todo de una sentada. Guardá este video, volvé y construí al lado mío. Soy Germán, y esto es lo mismo que enseño adentro de mi programa, pero completo y gratis. Vamos.']},
+ {scene:'cards',kicker:'El negocio real',title:'Todo termina en un producto digital',points:['El de dropshipping, el de Amazon, el de trading… seguí el link de su bio.','Siempre termina en lo mismo: un curso, una guía, una mentoría, una llamada.','Eso son productos digitales. Ese es el negocio real.'],
+  notes:['Saquemos al elefante de la habitación. Cada persona que seguís que habla de ganar plata online —el de dropshipping, el de Amazon, el de trading— mirá bien qué te vende. Seguí el link de la bio, seguí el "mandame un DM". Siempre termina en el mismo lugar: un curso, una guía, una mentoría, una llamada.','¿Sabés qué son todas esas cosas? Productos digitales. Ese es el negocio real.']},
+ {scene:'palas',kicker:'Fiebre del oro, 1800',enemy:true,title:'Los que ganaron vendían las palas',lead:'No los que cavaron buscando oro. Los productos digitales son las palas.',points:['Dropshipping, Amazon, trading = cavar buscando oro: difícil y lleno de gente.','Vos vendés la pala: le das a la persona el conocimiento para que lo haga.'],
+  notes:['En la fiebre del oro de 1800, en California, los que más plata hicieron no fueron los que cavaron buscando oro. Fueron los que vendían las palas.','Los productos digitales son las palas. El dropshipping, Amazon, el trading… eso es cavar: es difícil, está lleno de gente, todos entran con una pala y salen sin nada. Vos, en cambio, vendés la pala: le das a la persona el conocimiento para que vaya a hacerlo. Enseñar la cosa es el negocio.']},
+ {scene:'pillars',kicker:'Por qué funciona',cta:true,title:'Tres razones que no tiene ningún otro negocio',points:['100% digital: lo creás una vez y lo vendés infinitas veces, sin stock ni envíos.','Márgenes enormes: casi todo es ganancia.','Lo arrancás vos solo: ni equipo, ni empleados, ni levantar plata.'],
+  notes:['Primero: es 100% digital. No hay stock, no hay envíos, no hay fábricas. Lo creás una vez y lo vendés una y otra vez.','Segundo: los márgenes son distintos a cualquier otro negocio. Más allá de una comisión chica de la plataforma de pago, lo que vendés es casi todo ganancia.','Tercero, lo que más te importa: lo arrancás vos solo. Sos vos, tu teléfono o tu notebook, y este proceso. Y lo nuevo es que la parte difícil —crear el producto— la IA la volvió la parte fácil.',CTA]},
+ {scene:'ebook',kicker:'Qué vas a vender',title:'Un ebook. Un problema. Una persona.',points:['Una persona con un problema puntual → un ebook que lo resuelve.','No le hablás a "todos": le hablás a esa persona.','¿Qué vendés? Lo que ya sabés. No lo inventás: lo ordenás.'],
+  notes:['Hay varios tipos de producto, pero la mejor puerta de entrada es el ebook: enfocado en resolver un problema puntual, muy bien. La clave es: una persona, un problema.','Ejemplos: una chica que quiere agrandar sus glúteos pero no sabe entrenar sola → un ebook de glúteos en casa. Alguien que cobra por semana y no le alcanza → un ebook para ordenar los gastos. Alguien que sabe de su oficio pero no sabe venderlo → su primer ebook con IA.','¿Y qué vendés vos? Lo que ya sabés. Eso que para vos es obvio y para otro es oro. No lo tenés que inventar: lo tenés que ordenar. Dale play, que ahora lo hacemos juntos.']},
+ {scene:'build',kicker:'Módulo 2 · en pantalla',title:'Crear el ebook con IA, en vivo',points:['1 · La idea: qué problema paga la gente en tu tema.','2 · El índice: pedile la estructura capítulo por capítulo.','3 · El contenido: la IA escribe, vos sos el filtro (tus ejemplos, tu voz).','4 · Nombre y portada: Canva o una imagen con IA.'],
+  notes:['Mirá esto: le digo a la IA qué quiero y en minutos tengo un ebook de verdad, en vivo. (Compartí la pantalla y mostralo real.)','Paso 1, la idea. Paso 2, el índice. Paso 3, el contenido: la IA escribe el borrador y VOS sos el filtro: tus ejemplos, tu forma de hablar, tus casos. Eso lo hace tuyo y no un refrito. Paso 4: nombre, descripción y portada en Canva.','En lo que tardás en ver un capítulo de una serie, armaste un producto real. No escribiste desde cero: lo ordenaste. Antes esto costaba semanas y una fortuna; esa barrera desapareció.']},
+ {scene:'sell',kicker:'Dónde se compra',title:'Un lugar simple donde pagar',lead:'Una página con el producto, el precio y un botón para pagar. Sin saber nada técnico.',points:['Ese link es a donde va a apuntar todo tu contenido.','Ya tenés las dos cosas: el producto y el lugar donde se vende.'],
+  notes:['Tener el producto no alcanza: necesitás un lugar donde la gente lo vea y lo pague. Nada complicado: una página simple con una plataforma de venta de productos digitales, que muestre qué es, el precio y un botón para pagar.','Ese link es a donde vas a mandar todo tu contenido. Con eso ya tenés las dos cosas: el producto y el lugar donde se compra.']},
+ {scene:'reels',kicker:'Módulo 3 · tráfico',cta:true,title:'Que te encuentren gratis: Reels',points:['Mostrás tu ebook resolviendo el problema en 7-15 segundos.','5×5: 5 cuentas, sus 5 mejores Reels = 25 piezas probadas.','El gancho es todo: problema, resultado, error o curiosidad.'],
+  notes:['La pregunta ya no es "¿cómo lo armo?", es "¿quién lo va a ver?". El contenido corto es cómo conseguís atención gratis. En el Reel mostrás tu ebook resolviendo ese problema puntual. 1.000 vistas son 1.000 personas que podrían comprarte.','No adivines: modelá lo que funciona. Cinco cuentas de tu tema, los cinco Reels que mejor les fueron: 25 piezas probadas. Buscá videos con 5x más vistas que seguidores y de los últimos 30 días.','Si el gancho no frena el scroll, no importa nada más. Cuatro que funcionan: de problema, de resultado, de error y de curiosidad.',CTA]},
+ {scene:'flow',kicker:'De la atención a la venta',title:'El corto descubre. El largo convence.',points:['Cuando un Reel explota, te dice qué tema le importa a la gente.','Convertilo en un video largo —como este— para generar confianza.','Palabra clave en cada contenido → DM → próximo paso.'],
+  notes:['Dos de valor por cada uno de venta. Con cara o sin cara, las dos sirven.','El movimiento más inteligente: cuando un corto explota, te está dando información. Convertilo en un video largo, como este que estás mirando. El corto te descubre, el largo genera confianza, y la gente le compra a quien conoce.','Cuando alguien comenta o te escribe, eso es el inicio de una conversación. Por eso en cada contenido ponés una palabra clave: la comentan, pasás al DM y ahí das el próximo paso.']},
+ {scene:'close',kicker:'Cierre · próximos pasos',cta:true,final:true,title:'Ya tenés el negocio completo',points:['Producto, lugar de venta y tráfico. Tu propia tienda, hecha por vos.','No es un botón mágico: ganan los que siguen después de la primera semana.','Evitá: perseguir lo perfecto, hablarle a todos, vender en cada posteo.'],
+  notes:['Entraste sin nada y ahora tenés tu propia tienda: un producto, un lugar de venta y tráfico. Eso no es un truco: es un negocio.','Te soy honesto: no es un botón mágico, igual hay que hacer el trabajo. Los que lo logran no son los más talentosos: son los que siguieron después de la primera semana.','Errores a evitar: querer el producto perfecto antes de mostrar nada; hablarle a todo el mundo; vender en cada posteo; grabar una vez y rendirte.',CTA+' Si querés que veamos esto aplicado a tu caso, ese es el próximo paso. Nos vemos adentro.']}
+];
+
+const slideEl=document.getElementById('slide'),notesBody=document.getElementById('notesBody'),dotsEl=document.getElementById('dots'),bar=document.getElementById('bar');
+document.getElementById('ctot').textContent=SLIDES.length;
+SLIDES.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Ir a '+(i+1));b.onclick=()=>go(i);dotsEl.appendChild(b);});
+const ctaSVG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16v12H5.2L4 17.5z"/><path d="M8 9h8M8 12h5"/></svg>';
+
+function renderText(i){
+  const s=SLIDES[i];
+  let t='<p class="kicker'+(s.enemy?' enemy':'')+'">'+s.kicker+'</p>';
+  t+='<h1'+(s.enemy?' class="enemy"':'')+'>'+s.title+'</h1>';
+  if(s.lead) t+='<p class="lead">'+s.lead+'</p>';
+  if(s.points){t+='<ul class="points">';s.points.forEach(p=>t+='<li>'+p+'</li>');t+='</ul>';}
+  if(s.cta) t+='<div class="cta">'+ctaSVG+'<span>'+CTA+'</span></div>';
+  slideEl.innerHTML='<div class="col">'+t+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';
+  let n='';s.notes.forEach(p=>{const c=p.indexOf('en la descripción')>-1;n+='<p'+(c?' class="ctaNote"':'')+'>'+p+'</p>';});
+  notesBody.innerHTML=n;
+  requestAnimationFrame(()=>{slideEl.classList.add('in');
+    const lis=slideEl.querySelectorAll('.points li');lis.forEach((li,k)=>{li.style.animationDelay=(0.28+k*0.1)+'s';li.classList.add('show');});});
+}
+let cur=0;
+function go(i){if(i<0||i>=SLIDES.length||i===cur)return;slideEl.classList.remove('in');cur=i;
+  setTimeout(()=>renderText(cur),260);
+  bar.style.width=(cur/(SLIDES.length-1)*100)+'%';document.getElementById('cnum').textContent=cur+1;
+  [...dotsEl.children].forEach((d,k)=>d.classList.toggle('on',k===cur));}
+const nextS=()=>go(cur+1),prevS=()=>go(cur-1);
+document.getElementById('next').onclick=nextS;document.getElementById('prev').onclick=prevS;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextS();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevS();}
+  else if(k==='n')toggleNotes();else if(k==='f')toggleFS();});
+addEventListener('click',e=>{if(e.target.closest('.btn,.dot,#notes,.cta,a'))return;if(e.clientX>innerWidth*0.66)nextS();else if(e.clientX<innerWidth*0.16)prevS();});
+const notesPane=document.getElementById('notes');function toggleNotes(){notesPane.classList.toggle('open');}
+document.getElementById('notesBtn').onclick=toggleNotes;
+function toggleFS(){const el=document.documentElement;try{if(!document.fullscreenElement)el.requestFullscreen&&el.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen();}catch(_){}}
+document.getElementById('fsBtn').onclick=toggleFS;
+
+renderText(0);bar.style.width='0%';dotsEl.children[0].classList.add('on');
+</script>
+</body>
+</html>
