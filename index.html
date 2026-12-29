@@ -87,6 +87,22 @@ svg text:not([fill]):not([fill] *){fill:var(--papel)}
 #notes p.ctaNote{color:var(--lime);font-weight:600}
 .help{position:fixed;left:22px;top:20px;z-index:7;font-size:12px;color:var(--muted);line-height:1.7;pointer-events:none}.help b{color:var(--papel);font-family:var(--display)}
 @media (max-width:900px){.slidewrap,.slidewrap.wide{grid-template-columns:1fr;gap:16px}.art svg{max-height:40vh}.help{display:none}.counter{top:14px;right:14px}}
+/* ESPACIO PARA LA CAMARA DE LOOM (arriba a la izquierda). Subir o bajar --cam si el bloque cambia de tamano */
+:root{--cam:36vh}
+@media (min-width:901px){
+  .stage{padding-top:0;padding-bottom:0}
+  .slidewrap{height:100vh}
+  .slidewrap.wide{grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr)}
+  #slide .col{align-self:start;padding-top:var(--cam)}
+  #slide .kicker{margin-bottom:1.4vh;padding:.7vh 14px;font-size:clamp(10px,min(1vw,1.6vh),13px)}
+  #slide h1{font-size:min(3.5vw,5.6vh);max-width:none}
+  #slide.wide h1{font-size:min(2.7vw,5vh)}
+  #slide .lead{font-size:min(1.5vw,2.4vh);line-height:1.4;margin-top:1.6vh}
+  #slide .points{margin-top:1.8vh;gap:1vh;max-width:none}
+  #slide .points li{font-size:min(1.35vw,2.15vh);line-height:1.3;padding:1vh 14px 1vh 42px}
+  #slide .cta{margin-top:1.8vh;padding:1.3vh 18px;font-size:min(1.3vw,2.05vh);line-height:1.25}
+  .help{display:none}
+}
 </style>
 </head>
 <body>
