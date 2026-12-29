@@ -103,6 +103,9 @@ svg text:not([fill]):not([fill] *){fill:var(--papel)}
   #slide .cta{margin-top:1.8vh;padding:1.3vh 18px;font-size:min(1.3vw,2.05vh);line-height:1.25}
   .help{display:none}
 }
+.app{white-space:nowrap}
+.app img{height:1.4em;width:1.4em;padding:.12em;margin:-.1em .3em -.1em 0;vertical-align:-.32em;background:#fff;border-radius:.26em;object-fit:contain}
+h1 .app img{height:.86em;width:.86em;padding:.1em;margin:0 .18em 0 0;vertical-align:-.08em;border-radius:.2em}
 </style>
 </head>
 <body>
@@ -125,6 +128,10 @@ svg text:not([fill]):not([fill] *){fill:var(--papel)}
 
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
+/* logos de apps: se agregan solos al lado del nombre en los textos */
+const LOGOS={Claude:'claude.svg',ChatGPT:'chatgpt.svg',Higgsfield:'higgsfield.png',Canva:'canva.svg',Shopify:'shopify.svg',Impultienda:'impultienda.png',Instagram:'instagram.svg',Facebook:'facebook.svg',Meta:'meta.svg'};
+const conLogos=t=>t.replace(/\b(Claude|ChatGPT|Higgsfield|Canva|Shopify|Impultienda|Instagram|Facebook|Meta)\b/g,n=>`<span class="app"><img src="img/logos/${LOGOS[n]}" alt="">${n}</span>`);
+const LG=(n,x,y,s)=>`<g transform="translate(${x},${y})"><rect width="${s}" height="${s}" rx="${s*.24}" fill="#fff"/><image href="img/logos/${LOGOS[n]}" x="${s*.13}" y="${s*.13}" width="${s*.74}" height="${s*.74}"/></g>`;
 const CTA='Acordate: en la descripción tenés el link para agendar una llamada gratuita conmigo o con mi equipo.';
 
 /* ===== ILUSTRACIONES SVG por escena ===== */
@@ -343,7 +350,7 @@ function renderText(i){
   if(s.lead) t+='<p class="lead">'+s.lead+'</p>';
   if(s.points){t+='<ul class="points">';s.points.forEach(p=>t+='<li>'+p+'</li>');t+='</ul>';}
   if(s.cta) t+='<div class="cta">'+ctaSVG+'<span>'+CTA+'</span></div>';
-  slideEl.innerHTML='<div class="col">'+t+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';fixAnim();
+  slideEl.innerHTML='<div class="col">'+conLogos(t)+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';fixAnim();
   let n='';s.notes.forEach(p=>{const c=p.indexOf('en la descripción')>-1;n+='<p'+(c?' class="ctaNote"':'')+'>'+p+'</p>';});
   notesBody.innerHTML=n;
   requestAnimationFrame(()=>{slideEl.classList.add('in');
