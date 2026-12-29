@@ -13,7 +13,7 @@
   --display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}ul.points li{opacity:1!important;transform:none!important}}
 html,body{height:100%;margin:0}
 body{background:var(--tinta);color:var(--papel);font-family:var(--body);overflow:hidden;color-scheme:dark}
 #aura{position:fixed;inset:-20%;z-index:0;filter:blur(72px) saturate(130%);opacity:.85}
@@ -63,6 +63,13 @@ svg text{font-family:var(--display);fill:var(--papel)}
 .glg{filter:drop-shadow(0 0 7px rgba(255,194,75,.6))}
 .svgrow *{transform-box:fill-box;transform-origin:center}
 
+/* testimonios (slide 8) */
+.slidewrap.wide{grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr)}
+.slidewrap.wide h1{font-size:clamp(30px,3.7vw,58px)}
+.slidewrap.wide ul.points li{font-size:clamp(14px,1.25vw,18px)}
+.testis{display:flex;gap:clamp(8px,1.1vw,18px);align-items:center;justify-content:center;width:100%}
+.testis img{flex:1 1 0;min-width:0;width:0;height:auto;border-radius:16px;border:1px solid rgba(201,245,140,.45);box-shadow:0 16px 44px rgba(0,0,0,.5)}
+
 .bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--lime),var(--sage));z-index:6;transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px var(--sage)}
 .hud{position:fixed;z-index:7;display:flex;gap:9px;align-items:center}.hud.br{right:22px;bottom:22px}
 .btn{pointer-events:auto;cursor:pointer;background:rgba(18,24,35,.7);border:1px solid var(--line);color:var(--papel);width:46px;height:46px;border-radius:12px;display:grid;place-items:center;backdrop-filter:blur(10px);transition:background .2s,border-color .2s,transform .15s}
@@ -78,7 +85,7 @@ svg text{font-family:var(--display);fill:var(--papel)}
 #notes p{margin:0 0 12px;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:#d9d6cc;max-width:82ch}
 #notes p.ctaNote{color:var(--lime);font-weight:600}
 .help{position:fixed;left:22px;top:20px;z-index:7;font-size:12px;color:var(--muted);line-height:1.7;pointer-events:none}.help b{color:var(--papel);font-family:var(--display)}
-@media (max-width:900px){.slidewrap{grid-template-columns:1fr;gap:16px}.art svg{max-height:40vh}.help{display:none}.counter{top:14px;right:14px}}
+@media (max-width:900px){.slidewrap,.slidewrap.wide{grid-template-columns:1fr;gap:16px}.art svg{max-height:40vh}.help{display:none}.counter{top:14px;right:14px}}
 </style>
 </head>
 <body>
@@ -244,6 +251,12 @@ reels:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Reels mo
  <g transform="translate(400,55) rotate(7)" class="flo3"><rect x="0" y="0" width="150" height="300" rx="22" fill="#0b1016" stroke="#2c3850"/><rect x="10" y="12" width="130" height="276" rx="14" fill="#1a2433"/><rect x="24" y="200" width="102" height="12" rx="6" fill="#6f9a52"/></g>
 </svg>`,
 
+testimonios:`<div class="testis">
+ <img src="img/testimonio-1.jpg" alt="Mensaje de WhatsApp a Germán: cerró el mes con US$ 7.775,02 de facturación en 30 días">
+ <img src="img/testimonio-2.jpg" alt="Mensaje de WhatsApp de Priscila: US$ 508,20 de facturación en el día">
+ <img src="img/testimonio-3.jpg" alt="Mensaje de WhatsApp de Rodri: US$ 451,08 de facturación el día anterior">
+</div>`,
+
 flow:`<svg viewBox="0 0 560 440" class="svgrow" role="img" aria-label="Del Reel corto al video largo y al DM">
  ${[['REEL CORTO','descubre','#58b6ff',60],['VIDEO LARGO','genera confianza','#C9F58C',215],['DM','cierra la venta','#A9D18E',370]].map((c,i)=>`
  <g transform="translate(${c[3]},150)" class="flo${i===1?'':i===0?'2':'3'}">
@@ -290,7 +303,7 @@ const SLIDES=[
   notes:['Mirá esto: le digo a la IA qué quiero y en minutos tengo un ebook de verdad, en vivo. (Compartí la pantalla y mostralo real.)','Paso 1, la idea. Paso 2, el índice. Paso 3, el contenido: la IA escribe el borrador y VOS sos el filtro: tus ejemplos, tu forma de hablar, tus casos. Eso lo hace tuyo y no un refrito. Paso 4: nombre, descripción y portada en Canva.','En lo que tardás en ver un capítulo de una serie, armaste un producto real. No escribiste desde cero: lo ordenaste. Antes esto costaba semanas y una fortuna; esa barrera desapareció.']},
  {scene:'sell',kicker:'Dónde se compra',title:'Un lugar simple donde pagar',lead:'Una página con el producto, el precio y un botón para pagar. Sin saber nada técnico.',points:['Ese link es a donde va a apuntar todo tu contenido.','Ya tenés las dos cosas: el producto y el lugar donde se vende.'],
   notes:['Tener el producto no alcanza: necesitás un lugar donde la gente lo vea y lo pague. Nada complicado: una página simple con una plataforma de venta de productos digitales, que muestre qué es, el precio y un botón para pagar.','Ese link es a donde vas a mandar todo tu contenido. Con eso ya tenés las dos cosas: el producto y el lugar donde se compra.']},
- {scene:'reels',kicker:'Módulo 3 · tráfico',cta:true,title:'Que te encuentren gratis: Reels',points:['Mostrás tu ebook resolviendo el problema en 7-15 segundos.','5×5: 5 cuentas, sus 5 mejores Reels = 25 piezas probadas.','El gancho es todo: problema, resultado, error o curiosidad.'],
+ {scene:'testimonios',wide:true,kicker:'Módulo 3 · tráfico',cta:true,title:'Que te encuentren gratis: Reels',points:['Mostrás tu ebook resolviendo el problema en 7-15 segundos.','5×5: 5 cuentas, sus 5 mejores Reels = 25 piezas probadas.','El gancho es todo: problema, resultado, error o curiosidad.'],
   notes:['La pregunta ya no es "¿cómo lo armo?", es "¿quién lo va a ver?". El contenido corto es cómo conseguís atención gratis. En el Reel mostrás tu ebook resolviendo ese problema puntual. 1.000 vistas son 1.000 personas que podrían comprarte.','No adivines: modelá lo que funciona. Cinco cuentas de tu tema, los cinco Reels que mejor les fueron: 25 piezas probadas. Buscá videos con 5x más vistas que seguidores y de los últimos 30 días.','Si el gancho no frena el scroll, no importa nada más. Cuatro que funcionan: de problema, de resultado, de error y de curiosidad.',CTA]},
  {scene:'flow',kicker:'De la atención a la venta',title:'El corto descubre. El largo convence.',points:['Cuando un Reel explota, te dice qué tema le importa a la gente.','Convertilo en un video largo —como este— para generar confianza.','Palabra clave en cada contenido → DM → próximo paso.'],
   notes:['Dos de valor por cada uno de venta. Con cara o sin cara, las dos sirven.','El movimiento más inteligente: cuando un corto explota, te está dando información. Convertilo en un video largo, como este que estás mirando. El corto te descubre, el largo genera confianza, y la gente le compra a quien conoce.','Cuando alguien comenta o te escribe, eso es el inicio de una conversación. Por eso en cada contenido ponés una palabra clave: la comentan, pasás al DM y ahí das el próximo paso.']},
@@ -304,7 +317,7 @@ SLIDES.forEach((s,i)=>{const b=document.createElement('button');b.className='dot
 const ctaSVG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16v12H5.2L4 17.5z"/><path d="M8 9h8M8 12h5"/></svg>';
 
 function renderText(i){
-  const s=SLIDES[i];
+  const s=SLIDES[i];slideEl.classList.toggle('wide',!!s.wide);
   let t='<p class="kicker'+(s.enemy?' enemy':'')+'">'+s.kicker+'</p>';
   t+='<h1'+(s.enemy?' class="enemy"':'')+'>'+s.title+'</h1>';
   if(s.lead) t+='<p class="lead">'+s.lead+'</p>';
